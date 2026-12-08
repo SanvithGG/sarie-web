@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kora & Zari — Handloom Saree Shop
 
-## Getting Started
+A mobile-first saree shop built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, and **Supabase** (Postgres + Auth + Storage + Row Level Security).
 
-First, run the development server:
+## Features
+
+- **Home (`/`)**: Mobile-first editorial hero, pauseable marquee heritage ticker, scroll-driven unrolling saree banner, **Six Moods** temple-arch frames, **Try the Look** interactive shoppable ensemble builder, **Pick a Silk** fanned 3D tilt deck, **The Rack** horizontal garment rail with lift-inspection modal, **Feel the Drape** counter-scrolling muse showcase, **Bridal Collection** 3D curved arch carousel, and **Three Silks, One Weave** 15%-off trousseau bundle builder.
+- **Catalogue (`/catalogue`)**: Filter by fabric, colour, price tier, search query, and in-stock availability, with Grid / Rail View toggle and instant colour preview swatches.
+- **Saree Detail (`/sarees/[slug]`)**: Tap-to-zoom weave inspection, circular colour-change photo reveal, variant stock status, and a pre-filled **Order on WhatsApp** button (saree name, fabric, selected colour, and INR price).
+- **Atelier Admin (`/admin` & `/admin/login`)**: Authenticated admin dashboard to add/edit sarees and colour variants, auto-compress uploaded photos to ~200 KB WebP in Supabase Storage (`saree-photos`), toggle sold-out status per saree or per colour variant, and delete entries.
+- **Database & Security**: Postgres tables `sarees`, `saree_variants`, and `admin_users` with strict Row Level Security so public visitors can read while only verified admin accounts can write to tables or Storage.
+- **Animations & Accessibility**:
+  - View Transitions API (`document.startViewTransition` + `@view-transition`) morphing clicked cards into the detail view
+  - CSS Scroll-Driven Animations (`animation-timeline: scroll()` and `view()`) for the top scroll progress bar, card reveals, and unrolling saree banner
+  - Card 3D hover tilt & silk shine, tap-to-zoom, circular colour reveal
+  - Full `prefers-reduced-motion` support and content visibility without scroll-timeline support
+
+## Local Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Configure `.env.local` (see `.env.example`):
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```env
+NEXT_PUBLIC_SUPABASE_URL=...
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=...
+NEXT_PUBLIC_WHATSAPP_NUMBER=919876543210
+NEXT_PUBLIC_SHOP_NAME=Kora & Zari
+```
